@@ -8,5 +8,8 @@
       </form>
     </div>
     {{ end }}
-    <p>© {{ now.Year }} {{ .Site.Params.author }} · <a href="/index.xml">RSS</a></p>
+    <div class="footer-bar">
+      <p>© {{ now.Year }} {{ .Site.Params.author }} · <a href="/index.xml">RSS</a></p>
+      {{ partial "social.html" . }}
+    </div>
   </footer>
