@@ -41,6 +41,13 @@ body {
 a { color: var(--link); text-decoration: none; }
 a:hover { text-decoration: underline; }
 
+/* Homepage banner */
+.home-banner {
+  width: 100%;
+  height: auto;
+  margin: 0 0 2.5rem;
+}
+
 /* Header */
 .site-header {
   display: flex;
