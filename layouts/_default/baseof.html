@@ -2,6 +2,9 @@
 <html lang="{{ .Site.Language.Lang }}">
 {{ partial "head.html" . }}
 <body>
+  {{ if .IsHome }}
+  <img class="home-banner" src="/banner.svg" width="650" height="186" alt="" decoding="async">
+  {{ end }}
   <header class="site-header">
     <a class="site-title" href="{{ .Site.BaseURL }}">{{ .Site.Title }}</a>
     <nav>
