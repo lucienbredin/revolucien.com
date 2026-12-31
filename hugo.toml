@@ -22,6 +22,32 @@ disableKinds = ["taxonomy", "term"]
   # Once you have a Buttondown account, put your username here, e.g. "lucienbredin".
   buttondown = ""
 
+# Footer social links, in display order. icon must match a key in data/icons.yaml.
+[[params.social]]
+  name = "X"
+  url = "https://x.com/terai_"
+  icon = "x"
+
+[[params.social]]
+  name = "LinkedIn"
+  url = "https://www.linkedin.com/in/lucien-bredin-7616725b/"
+  icon = "linkedin"
+
+[[params.social]]
+  name = "Letterboxd"
+  url = "https://letterboxd.com/lbrdn/"
+  icon = "letterboxd"
+
+[[params.social]]
+  name = "Spotify playlist"
+  url = "https://open.spotify.com/playlist/43PBcet34E62G53Db05VZQ"
+  icon = "spotify"
+
+[[params.social]]
+  name = "Telegram"
+  url = "https://t.me/lbrdn"
+  icon = "telegram"
+
 # Allow raw HTML inside posts (needed for embedded YouTube videos).
 [markup]
   [markup.goldmark]
