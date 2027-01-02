@@ -1,12 +1,34 @@
 // Cloudflare deployment settings. Cloudflare reads this file on every build.
 {
   "name": "revolucien-com",
+  "main": "src/worker.js",
   "compatibility_date": "2026-09-26",
   "build": {
-    "command": "hugo --gc --minify"
+    "command": "bash scripts/build.sh"
   },
   "assets": {
     "directory": "./public",
-    "not_found_handling": "404-page"
-  }
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    // Run the Worker first for page routes only. Negative patterns skip
+    // static files (anything with a file extension) so CSS, images, feeds,
+    // and similar assets stay on the asset-first path.
+    // Requires Wrangler >= 4.20.0. Workers Builds uses the Wrangler version
+    // from package.json when present, otherwise `npx wrangler` (latest).
+    "run_worker_first": [
+      "/*",
+      "!/*.*",
+      "!/*/*.*",
+      "!/*/*/*.*"
+    ]
+  },
+  "analytics_engine_datasets": [
+    {
+      "binding": "PAGEVIEWS",
+      "dataset": "revolucien_pageviews"
+    }
+  ],
+  // Required by `npx wrangler preview`. An empty block reuses production
+  // settings; Analytics Engine writes from Preview deployments are acceptable.
+  "previews": {}
 }
