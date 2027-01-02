@@ -2,6 +2,8 @@
 
 Static blog generated with Hugo. No database, no JavaScript, no dependencies to update.
 
+Anonymous page views are counted on the server. See `ANALYTICS.md`. Pages themselves stay free of analytics scripts.
+
 ## Where things are
 
 - `content/posts/`: the posts, one `.md` file per piece. This is the only folder you open day to day.
