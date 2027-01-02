@@ -49,3 +49,5 @@ To keep an unpublished draft: add the line `draft: true` under the date. Remove 
 - Build command: `hugo --gc --minify`
 - Build output directory: `public`
 - Environment variable: `HUGO_VERSION` = `0.166.0`
+
+Workers Builds runs `bash scripts/build.sh`, which uses Hugo `0.166.0`. Preview builds do not inherit the production `HUGO_VERSION` variable, so the script installs that version when needed.
